@@ -210,14 +210,14 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
     <div class="pdots" id="pdots"></div>
     <div class="msg" id="lockMsg"></div>
     <div class="pad" id="pad"></div>
-    <p class="forgot">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p>
+    <p class="forgot" id="forgotTxt">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p>
   </div>
 </div>
 <script>
 {
 /* ---------- settings for the GitHub version (leave blank in the Claude version) ---------- */
 const CFG={supabaseUrl:'',supabaseAnonKey:''};
-const VERSION='1.2';
+const VERSION='1.3';
 const GOVUK='https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers';
 const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const SUPA_URL='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
@@ -246,6 +246,8 @@ let S=Object.assign(blank(),lsGet('ss-data',null)||{});S.settings=Object.assign(
 let LOCK=lsGet('ss-lock',null);
 let store=null, sample=null, downloads=null, supa=null, supaUser=null;
 const HAS_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
+const LOCAL_ONLY=!HAS_CLAUDE&&!CFG.supabaseUrl;
+const FORGOT=LOCAL_ONLY?'Forgot your PIN? Clear this website’s data in your browser settings to remove it. This also removes your saved shortlist on this device.':'Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.';
 let saveT=null, saving=false, pending=false;
 function touch(){S.updated=Date.now();lsSet('ss-data',S);pending=true;clearTimeout(saveT);saveT=setTimeout(flush,700)}
 async function flush(){
@@ -602,8 +604,8 @@ ${HAS_CLAUDE?'<li><b>Ask</b>: type a question, like “Which Skilled Worker spon
 <div class="card"><h2>What the ratings mean</h2>${RATING_HELP}</div>
 <div class="card"><h2>Why can’t I find a company?</h2><p>Companies are listed under their <b>legal name</b>. An advert might say “Brightwave” while the licence is held by “Brightwave Analytics Ltd”. Try a shorter name, look in the advert’s small print, or check the footer of the company’s website. If it’s still not there, the company may not be licensed, or its licence may have been suspended or removed.</p></div>
 <div class="card"><h2>Where the list comes from</h2><p>Only from the official <a href="${GOVUK}" target="_blank" rel="noopener">gov.uk register</a>, which the Home Office updates every working day. ${HAS_CLAUDE?'A daily task in Claude':'A free GitHub robot'} loads the new list automatically. You can also upload it yourself on <b>Update the List</b>. The date of the list you’re using is always shown.</p></div>
-<div class="card"><h2>The PIN lock</h2><p>In Settings you can set a 4 to 8 digit PIN. The app then asks for it when you open it, and locks itself after the time you choose. You can lock it straight away, change the PIN, or turn it off. After 5 wrong tries you’ll need to wait a little.</p><p><b>Forgot your PIN?</b> ${HAS_CLAUDE?'Ask Claude in your No Code App project to clear it.':'Clear the lock in your Supabase table (see the setup guide), or ask Claude to help.'} Your data stays safe. The lock hides the app but doesn’t scramble it, so don’t keep passwords or ID details in your notes.</p></div>
-<div class="card"><h2>Your data</h2><p>Your shortlist and settings are saved to ${HAS_CLAUDE?'your own Claude account':'your own account in the app'}, so you can start on your phone and carry on on your laptop. Nobody else who uses the app can see them. Everyone sees the same sponsor list.</p></div>
+<div class="card"><h2>The PIN lock</h2><p>In Settings you can set a 4 to 8 digit PIN. The app then asks for it when you open it, and locks itself after the time you choose. You can lock it straight away, change the PIN, or turn it off. After 5 wrong tries you’ll need to wait a little.</p><p><b>Forgot your PIN?</b> ${HAS_CLAUDE?'Ask Claude in your No Code App project to clear it. Your data stays safe.':LOCAL_ONLY?'Clear this website’s data in your browser settings. This removes the PIN, and also your saved shortlist on that device.':'Clear the lock in your Supabase table (see the setup guide). Your data stays safe.'} The lock hides the app but doesn’t scramble it, so don’t keep passwords or ID details in your notes.</p></div>
+<div class="card"><h2>Your data</h2><p>${LOCAL_ONLY?'Your shortlist and settings are saved on this device only (your phone or computer), so they stay private to you. They won’t appear on your other devices. Download your shortlist to Excel from Settings if you want a copy.':'Your shortlist and settings are saved to '+(HAS_CLAUDE?'your own Claude account':'your own account in the app')+', so you can start on your phone and carry on on your laptop. Nobody else who uses the app can see them.'} Everyone sees the same sponsor list.</p></div>
 <div class="card"><h2>Questions</h2>
 <details><summary>Does being on the list mean they’ll sponsor me?</summary><p>No. It means they <b>can</b>. Many licensed companies aren’t hiring, or only sponsor certain roles. Always check the job advert or ask the employer.</p></details>
 <details><summary>How up to date is it?</summary><p>As up to date as the date shown at the top of each page. gov.uk updates the list on working days.</p></details>
@@ -613,7 +615,7 @@ P.prefs=()=>{const al=S.settings.autolock??5;
   return ph('Settings','Themes, lock and your data.')+`<div class="card"><h2>Theme</h2><div class="swatches">${SKINS.map(k=>`<button class="sw ${S.settings.skin===k.id?'on':''}" data-pick="${k.id}"><div class="pv">${k.c.map(c=>`<i style="background:${c};border:1px solid var(--line)"></i>`).join('')}</div><b>${k.name}</b></button>`).join('')}</div><p class="note">Auto follows your phone or computer’s light or dark setting.</p></div>
   <div class="card"><h2>PIN lock</h2>${LOCK&&LOCK.hash?`<p class="small">The PIN lock is <b>on</b>.</p><div class="row"><button class="btn pri" data-act="lockNow">Lock now</button><button class="btn" data-act="changePin">Change PIN</button><button class="btn danger" data-act="offPin">Turn off PIN</button></div>
   <label class="f" for="al">Lock automatically after I’ve been away for</label><select id="al" style="max-width:260px">${[[0,'Straight away'],[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']].map(([v,t])=>`<option value="${v}" ${al===v?'selected':''}>${t}</option>`).join('')}</select>`:`<p class="small">Add a 4 to 8 digit PIN so only you can open the app.</p><button class="btn pri" data-act="setPin">Set a PIN</button>`}
-  <p class="note">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p></div>
+  <p class="note">${esc(FORGOT)}</p></div>
   ${CFG.supabaseUrl&&!HAS_CLAUDE?`<div class="card"><h2>Your account</h2>${supaUser?`<p class="small">Signed in as <b>${esc(supaUser.email||'')}</b>. Your shortlist syncs across your devices.</p><button class="btn" data-act="signOut">Sign out</button>`:`<p class="small">Sign in with your email to save your shortlist and carry on on another device. We’ll email you a sign-in link, so there’s no password to remember.</p><form id="sinF" class="row"><input type="email" id="sinE" placeholder="you@example.com" style="flex:1 1 220px" required><button class="btn pri">Email me a link</button></form><p class="small" id="sinM"></p>`}</div>`:''}
   <div class="card"><h2>Your data</h2><p class="small">${esc($('#syncNote').textContent)}</p><div class="row"><button class="btn" data-act="exportShort">Download shortlist to Excel</button><button class="btn danger" data-act="reset">Reset my data</button></div></div>
   <div class="card"><h2>About</h2><p class="small" style="margin:0">SponsorScope UK, version ${VERSION}. ${esc(listLine())}. <a href="#guide" data-go="guide">Open the How to Guide</a>.</p><p class="note">Information only, not immigration advice. Not connected to the Home Office.</p></div>`};
@@ -699,6 +701,7 @@ async function hashPin(pin,salt){try{const b=await crypto.subtle.digest('SHA-256
 async function saveLock(v){LOCK=v;lsSet('ss-lock',v);if(store){try{await store.saveLock(v)}catch(e){toast('Couldn’t save the PIN to your account. Try again.')}}}
 let entry='',locked=false;
 const lockEl=$('#lock'),pdots=$('#pdots'),lmsg=$('#lockMsg');
+$('#forgotTxt').textContent=FORGOT;
 $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}" aria-label="${n}">${n}</button>`).join('')+'<button class="t" data-k="del" aria-label="Delete">Delete</button><button data-k="0" aria-label="0">0</button><button class="t" data-k="ok" aria-label="Unlock">Unlock</button>';
 function paintDots(){const n=Math.max(4,entry.length);pdots.innerHTML=[...Array(Math.min(8,n))].map((_,i)=>`<i class="${i<entry.length?'f':''}"></i>`).join('')}
 function lockApp(){if(!(LOCK&&LOCK.hash))return;locked=true;entry='';paintDots();lmsg.textContent='';lockEl.classList.add('show');closeModal();$('#main').setAttribute('aria-hidden','true')}
@@ -715,7 +718,7 @@ function pinDialog(kind){const needOld=kind!=='set',needNew=kind!=='off';
   openModal(`<h2>${kind==='set'?'Set a PIN':kind==='change'?'Change PIN':'Turn off PIN'}</h2><form id="pf">
   ${needOld?'<label class="f" for="p0">Current PIN</label><input type="password" id="p0" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">':''}
   ${needNew?'<label class="f" for="p1">New PIN (4 to 8 digits)</label><input type="password" id="p1" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label class="f" for="p2">Type it again</label><input type="password" id="p2" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">':''}
-  <p class="small" id="pmsg" style="color:var(--bad)" role="alert"></p><p class="note">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p>
+  <p class="small" id="pmsg" style="color:var(--bad)" role="alert"></p><p class="note">${esc(FORGOT)}</p>
   <div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn ${kind==='off'?'danger':'pri'}">${kind==='off'?'Turn off':'Save PIN'}</button></div></form>`,s=>{
     s.querySelector('[data-x]').onclick=closeModal;const msg=s.querySelector('#pmsg');
     s.querySelector('#pf').onsubmit=async e=>{e.preventDefault();
