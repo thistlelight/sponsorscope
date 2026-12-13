@@ -1,0 +1,41 @@
+name: Update sponsor list
+
+on:
+  schedule:
+    - cron: "17 7 * * 1-5"   # every working day at about 7:17am UK winter time (UTC)
+  workflow_dispatch:          # lets you run it yourself with the "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - name: Get the app files
+        uses: actions/checkout@v4
+
+      - name: Download and tidy the gov.uk list
+        run: python3 scripts/update_list.py data
+
+      - name: Save the new list into the app
+        run: |
+          git config user.name "SponsorScope robot"
+          git config user.email "robot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No new list today."
+          else
+            git commit -m "Sponsor list update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Keep the free database awake
+        if: ${{ env.SUPABASE_URL != '' }}
+        run: |
+          curl -s -o /dev/null -w "Database check: %{http_code}\n" \
+            "$SUPABASE_URL/rest/v1/sponsorscope?select=user_id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" || true

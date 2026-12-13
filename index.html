@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SponsorScope UK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, trustworthy, plain English; a careful checker, never a promise.
+IDEA: a passport page and its entry stamp: every company gets a stamp you can read at a glance.
+PICTURE: the search itself on Home, with a large "checked" stamp; results carry rating stamps.
+COLOUR and TYPE: passport burgundy menu, gold accent, white pages; Public Sans throughout.
+LAYOUT: Atlas pattern: side menu left (slides away on phones), one calm column of cards, phone first.
+*/
+:root{color-scheme:light;--bg:#f5f4f6;--panel:#ffffff;--ink:#1c1418;--muted:#675a60;--line:#e5dfe2;--brand:#7a1f35;--brand2:#4a1121;--on-brand:#ffffff;--accent:#c39a2e;--soft:#f6ecef;--good:#1d7a4e;--bad:#b8382b;--warn:#a8650f;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05)}
+:root[data-skin=dark]{color-scheme:dark;--bg:#121012;--panel:#1c181b;--ink:#efe8eb;--muted:#ab9ca3;--line:#2e272b;--brand:#e3889c;--brand2:#0c0a0b;--on-brand:#1a0a10;--accent:#e2c169;--soft:#2a1d22;--good:#4cc28a;--bad:#f0806f;--warn:#e9b25a;--shadow:0 1px 2px rgba(0,0,0,.4)}
+:root[data-skin=ocean]{--bg:#eef4fb;--panel:#fff;--ink:#0f1d2e;--muted:#526377;--line:#d6e2ef;--brand:#1d5fa8;--brand2:#143c6b;--on-brand:#fff;--accent:#e07a3f;--soft:#e2edf9}
+:root[data-skin=forest]{--bg:#f1f5ee;--panel:#fff;--ink:#17220f;--muted:#5a6650;--line:#dbe4d3;--brand:#2f6b2a;--brand2:#1f4a1b;--on-brand:#fff;--accent:#b5651d;--soft:#e5efdf}
+:root[data-skin=sunset]{--bg:#fdf3ee;--panel:#fff;--ink:#2a1610;--muted:#77574c;--line:#f0dcd2;--brand:#b8432a;--brand2:#7a2a19;--on-brand:#fff;--accent:#7a3e9d;--soft:#fbe6dc}
+:root[data-skin=lavender]{--bg:#f5f2fb;--panel:#fff;--ink:#1f1830;--muted:#625a77;--line:#e3ddf0;--brand:#5b44a6;--brand2:#3a2b70;--on-brand:#fff;--accent:#c2558a;--soft:#ece6f8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.nav{background:var(--brand2);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 16px}
+:root[data-skin=dark] .nav{border-right:1px solid var(--line)}
+.brand{padding:0 10px 18px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:10px}
+.brand b{display:flex;align-items:center;gap:8px;font-size:21px;letter-spacing:.1px}
+.brand b svg{width:28px;height:28px;flex:none}
+.brand small{display:block;opacity:.8;font-size:13px;line-height:1.35;margin-top:6px}
+.nav a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;opacity:.9}
+.nav a .n{width:24px;height:24px;display:grid;place-items:center;flex:none;opacity:.85}.nav a .n svg{width:21px;height:21px}
+.nav a:hover{background:rgba(255,255,255,.08);opacity:1}
+.nav a.on{background:rgba(255,255,255,.16);opacity:1;font-weight:700}
+.nav a.on .n{color:#e2c169;opacity:1}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--brand);font-weight:700;font-size:15px;padding:6px 2px;min-height:40px;margin:-6px 0 6px}.back svg{width:18px;height:18px}
+.top .back{display:none}
+.nav .bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+.nav .sync{font-size:12px;opacity:.72;padding:8px 12px 0}
+.top{display:none}
+.scrim{display:none}
+main{padding:28px clamp(16px,4vw,44px) 60px;max-width:1040px;width:100%}
+.ph{margin:0 0 18px}
+.ph h1{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+.ph p{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:19px;margin:0 0 12px;line-height:1.25}
+.card h3{font-size:16px;margin:14px 0 8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.muted{color:var(--muted)}.small{font-size:14px}.tiny{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--brand)}
+.btn.pri{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;min-height:38px;font-size:14px}
+.fchip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.quick button{text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:14px;min-height:80px}
+.quick button b{display:block;font-size:15px}
+.quick button span{font-size:13px;color:var(--muted)}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:15px}
+.banner{background:color-mix(in srgb,var(--accent) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.banner.bad{background:color-mix(in srgb,var(--bad) 10%,var(--panel));border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--brand2);color:#fff;border-radius:20px;padding:clamp(20px,4vw,36px);margin-bottom:16px;overflow:hidden;position:relative}
+:root[data-skin=dark] .hero{background:#241418;border:1px solid var(--line)}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.06;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0 0 16px;opacity:.86;max-width:46ch}
+.hero form{display:flex;gap:8px;flex-wrap:wrap}
+.hero input[type=search]{flex:1 1 220px;border:0;border-radius:12px;padding:12px 14px;min-height:50px;font-size:17px;background:#fff;color:#1c1418}
+.hero .btn.pri{background:#e2c169;color:#2b1d00;border-color:#e2c169;min-height:50px;padding:10px 20px}
+.hero .status{margin-top:14px;font-size:14px;opacity:.85}
+.hero svg.big{width:100%;max-width:260px;justify-self:center;transform:rotate(-8deg)}
+/* results */
+.res{border-top:1px solid var(--line);padding:14px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.res:first-child{border-top:0}
+.res .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere;line-height:1.3}
+.res .loc{color:var(--muted);font-size:14px}
+.res .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.res .routes{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.stamp{display:inline-block;border:2.5px solid currentColor;border-radius:8px;padding:2px 9px;font-weight:800;font-size:14px;transform:rotate(-4deg);white-space:nowrap;color:var(--good);letter-spacing:.2px}
+.stamp.b{color:var(--warn)}.stamp.x{color:var(--bad)}.stamp.q{color:var(--muted)}
+.rt{display:inline-block;font-size:13px;padding:3px 10px;border-radius:8px;background:var(--soft);max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+.rt b{font-weight:700}
+.rt.b b{color:var(--warn)}
+.sec{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 4px}
+/* forms */
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=search],input[type=url],input[type=email],input[type=password],select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:140px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 12px}
+.fgrid .full{grid-column:1/-1}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.sw{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--panel);text-align:left;min-height:64px}
+.sw.on{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 30%,transparent)}
+.sw .pv{display:flex;gap:4px;margin-bottom:6px}.sw .pv i{width:18px;height:18px;border-radius:6px;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.stats .stat{padding:12px}.stats .stat b{font-size:clamp(18px,4.5vw,28px)}
+.stat{background:var(--soft);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.steps{margin:0;padding-left:22px}.steps li{margin:6px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:13px;color:var(--muted);font-weight:700}
+table.t td,table.t th{padding:9px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.si{border-top:1px solid var(--line);padding:14px 0}
+.si:first-child{border-top:0}
+.si .nm{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.warnline{margin-top:8px;font-size:14px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--bad) 10%,var(--panel));color:var(--ink)}
+.warnline.c{background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
+.noteline{margin-top:6px;font-size:14px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.foot{margin-top:24px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.guide p,.guide li{max-width:68ch}
+.prog{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,10,14,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--panel);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 24px}
+@media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:20px}}
+.sheet h2{margin:0 0 6px;font-size:20px}
+.sheet .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.show{opacity:1}
+/* lock */
+.lock{position:fixed;inset:0;background:var(--brand2);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
+.lock.show{display:flex}
+.lock svg{width:64px;height:64px}
+.lock h2{margin:8px 0 2px;font-size:24px}
+.pdots{display:flex;gap:12px;justify-content:center;margin:22px 0 10px;min-height:16px}
+.pdots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:block}
+.pdots i.f{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin-top:16px}
+.pad button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:26px;font-weight:600}
+.pad button:active{background:rgba(255,255,255,.3)}
+.pad button.t{font-size:15px;background:transparent}
+.lock .msg{min-height:24px;color:#ffd7cf;font-size:14px}
+.lock .forgot{font-size:13px;opacity:.8;max-width:320px;margin:20px auto 0}
+/* ask */
+.chat{display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow-y:auto;padding:4px}
+.msg{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg.u{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.ask{display:flex;gap:8px;margin-top:12px}
+.ask textarea{min-height:48px;height:48px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .nav{position:fixed;left:0;top:0;bottom:0;width:min(290px,84vw);z-index:40;transform:translateX(-105%);transition:transform .22s ease,visibility .22s;visibility:hidden}
+  .nav.open{transform:none;visibility:visible;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39}
+  .scrim.show{display:block}
+  .top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:var(--brand2);color:#fff;padding:10px 14px;min-height:56px}
+  .top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700}
+  .top .bk{display:inline-flex;align-items:center;gap:4px;padding:8px 12px}.top .bk svg{width:16px;height:16px}.top .bk[hidden]{display:none}
+  main .back{display:none}
+  .top .tt{font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  main{padding:18px 14px 60px}
+  .ph h1{font-size:26px}
+}
+@media(max-width:600px){
+  .grid2,.grid3,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero svg.big{max-width:120px;position:absolute;right:-14px;top:-10px;opacity:.25}
+  .res{grid-template-columns:minmax(0,1fr)}
+  .res .side{flex-direction:row;align-items:center;justify-content:space-between}
+  table.t{font-size:13px}
+  .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-top:1px solid var(--line)}table.t.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:700}.stack td[data-l=""]::before{display:none}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav" id="nav" aria-label="Main menu">
+    <div class="brand"><b><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#e2c169" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#e2c169" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M11 16.5l3.3 3.3L21.5 12" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SponsorScope UK</b><small>Check before you apply.</small></div>
+    <div id="navLinks"></div>
+    <div class="bottom">
+      <a href="#prefs" data-p="prefs"><span class="n" id="prefIc"></span>Settings</a>
+      <div class="sync" id="syncNote">Loading…</div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div>
+    <div class="top"><button class="bk" id="backTop" hidden aria-label="Back"></button><button id="menuBtn" aria-controls="nav" aria-expanded="false">Menu</button><span class="tt" id="topTitle">Home</span></div>
+    <main id="main"></main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="lock" id="lock" aria-label="App locked">
+  <div>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#e2c169" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#e2c169" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M11 16.5l3.3 3.3L21.5 12" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>SponsorScope UK is locked</h2>
+    <div class="small" style="opacity:.8">Enter your PIN to open</div>
+    <div class="pdots" id="pdots"></div>
+    <div class="msg" id="lockMsg"></div>
+    <div class="pad" id="pad"></div>
+    <p class="forgot">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p>
+  </div>
+</div>
+<script>
+{
+/* ---------- settings for the GitHub version (leave blank in the Claude version) ---------- */
+const CFG={supabaseUrl:'',supabaseAnonKey:''};
+const VERSION='1.2';
+const GOVUK='https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers';
+const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const SUPA_URL='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const nf=n=>Number(n||0).toLocaleString('en-GB');
+const fmtDate=s=>{if(!s)return '';const[y,m,d]=String(s).slice(0,10).split('-').map(Number);if(!y)return s;return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+const toastEl=$('#toast');let toastT;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2800)};
+const setSync=m=>{$('#syncNote').textContent=m};
+const loadScript=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`)){const t=setInterval(()=>{if(window.XLSX&&src===XLSX_URL||window.supabase&&src===SUPA_URL){clearInterval(t);res()}},100);setTimeout(()=>{clearInterval(t);rej(new Error('timeout'))},15000);return}const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const STAMP_SVG='<svg class="big" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="92" fill="none" stroke="#e2c169" stroke-width="7"/><circle cx="100" cy="100" r="80" fill="none" stroke="#e2c169" stroke-width="2"/><circle cx="100" cy="100" r="56" fill="none" stroke="#e2c169" stroke-width="2" stroke-dasharray="4 5"/><text font-family="Public Sans,sans-serif" font-weight="800" font-size="17" letter-spacing="3" fill="#e2c169"><textPath href="#ring" startOffset="2%">LICENSED SPONSOR CHECK · UK REGISTER ·</textPath></text><path d="M72 102l19 19 39-43" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- your own data (shortlist, settings) ---------- */
+const STATUSES=['Interested','Applied','Interview','Offer','Rejected'];
+const blank=()=>({v:1,updated:0,short:[],settings:{skin:'auto',autolock:5},chat:[]});
+let S=Object.assign(blank(),lsGet('ss-data',null)||{});S.settings=Object.assign({skin:'auto',autolock:5},S.settings);
+let LOCK=lsGet('ss-lock',null);
+let store=null, sample=null, downloads=null, supa=null, supaUser=null;
+const HAS_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
+let saveT=null, saving=false, pending=false;
+function touch(){S.updated=Date.now();lsSet('ss-data',S);pending=true;clearTimeout(saveT);saveT=setTimeout(flush,700)}
+async function flush(){
+  if(!store||saving||!pending)return;saving=true;pending=false;
+  try{await store.saveMain(clone(S));setSync(store.label)}
+  catch(e){pending=true;setSync('Couldn’t save just now. Will try again.');setTimeout(flush,4000)}
+  saving=false;if(pending)flush();
+}
+
+/* ---------- the sponsor list ---------- */
+let LIST=null, IDX=null, CHANGES=null, listState='loading';
+const STOP=new Set(['ltd','limited','plc','llp','lp','inc','the','uk','u','k','and','co','company','t','a']);
+function norm(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()}
+function toks(s){return norm(s).split(' ').filter(t=>t&&!STOP.has(t))}
+const keyOf=(n,t)=>String(n||'').trim().toLowerCase()+'|'+String(t||'').trim().toLowerCase();
+function indexList(L){
+  const n=L.rows.length,NK=new Array(n),TK=new Array(n),TW=new Array(n),KEY=new Map();
+  for(let i=0;i<n;i++){const r=L.rows[i];const tk=toks(r[0]);TK[i]=tk;NK[i]=tk.join(' ');TW[i]=norm(r[1]+' '+r[2]);KEY.set(keyOf(r[0],r[1]),i)}
+  IDX={NK,TK,TW,KEY};
+}
+const rLetter=x=>{x=String(x||'').trim();return /^A/i.test(x)?'A':/^B/i.test(x)?'B':/provisional/i.test(x)?'P':''};
+function ratingsOf(r){return [...new Set(r[3].map(e=>rLetter(e[2])).filter(Boolean))].sort()}
+function stampOf(r){const l=ratingsOf(r);if(l.length===1)return l[0]==='P'?'<span class="stamp q">Provisional</span>':`<span class="stamp ${l[0]==='B'?'b':''}">${l[0]}-rated</span>`;if(!l.length)return '<span class="stamp q">Licensed</span>';return '<span class="stamp b">Mixed ratings</span>'}
+function routesHTML(r){return r[3].map(e=>{const rt=LIST.routes[e[0]]||'',ty=LIST.types[e[1]]||'',ra=String(e[2]||'');return `<span class="rt ${rLetter(ra)==='B'?'b':''}" title="${esc(ty)}">${esc(rt)} · <b>${esc(ra||'?')}</b></span>`}).join('')}
+function sigOf(r){return r[3].map(e=>(LIST.routes[e[0]]||'')+':'+(e[2]||'')).sort().join(';')}
+function ratingText(r){return r[3].map(e=>(LIST.routes[e[0]]||'')+' ('+(e[2]||'')+')').join(', ')}
+
+/* CSV reading: copes with quotes, commas and new lines inside names */
+function parseCSV(text){
+  const out=[];let row=[],f='',q=false,i=0;const n=text.length;
+  while(i<n){const c=text.charCodeAt(i);
+    if(q){if(c===34){if(text.charCodeAt(i+1)===34){f+='"';i+=2;continue}q=false;i++;continue}f+=text[i];i++;continue}
+    if(c===34){q=true;i++;continue}
+    if(c===44){row.push(f);f='';i++;continue}
+    if(c===10||c===13){row.push(f);f='';if(row.length>1||row[0]!=='')out.push(row);row=[];if(c===13&&text.charCodeAt(i+1)===10)i++;i++;continue}
+    f+=text[i];i++}
+  if(f!==''||row.length){row.push(f);out.push(row)}
+  return out;
+}
+function splitTypeRating(s){
+  s=String(s||'').trim();const m=s.match(/^(.*?)\s*\((.*)\)\s*$/);
+  if(!m)return [s,''];let inner=m[2].trim().replace(/\s*rating$/i,'').trim();
+  return [m[1].trim(),inner];
+}
+function buildList(text,date,source){
+  if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+  const rows=parseCSV(text);let h=-1;
+  for(let i=0;i<Math.min(8,rows.length);i++){if(rows[i].some(c=>/organi[sz]ation/i.test(c))){h=i;break}}
+  if(h<0)throw new Error('This file doesn’t look like the sponsor register. Download the “Register of Worker and Temporary Worker licensed sponsors” CSV from gov.uk and try again.');
+  const H=rows[h].map(c=>c.trim().toLowerCase());
+  const col=re=>H.findIndex(c=>re.test(c));
+  const ci={n:col(/organi[sz]ation/),t:col(/town|city/),c:col(/county/),y:col(/type|rating/),r:col(/route/)};
+  if(ci.r<0||ci.y<0)throw new Error('The file is missing the route or rating columns. Please use the official CSV from gov.uk.');
+  const routes=[],types=[],rI=new Map(),tI=new Map(),map=new Map(),out=[];
+  const idx=(arr,m,v)=>{if(!m.has(v)){m.set(v,arr.length);arr.push(v)}return m.get(v)};
+  for(let i=h+1;i<rows.length;i++){const r=rows[i];const name=(r[ci.n]||'').trim();if(!name)continue;
+    const town=ci.t>=0?(r[ci.t]||'').trim():'',county=ci.c>=0?(r[ci.c]||'').trim():'';
+    const [ty,ra]=splitTypeRating(r[ci.y]);const route=(r[ci.r]||'').trim();
+    const k=keyOf(name,town);let rec=map.get(k);
+    if(!rec){rec=[name,town,county,[]];map.set(k,rec);out.push(rec)}
+    const e=[idx(routes,rI,route),idx(types,tI,ty),ra];
+    if(!rec[3].some(x=>x[0]===e[0]&&x[1]===e[1]&&x[2]===e[2]))rec[3].push(e);
+  }
+  if(!out.length)throw new Error('No companies were found in this file.');
+  return {v:1,date:date||todayISO(),source,count:out.length,routes,types,rows:out};
+}
+function computeChanges(A,B){
+  const sig=(L,r)=>r[3].map(e=>(L.routes[e[0]]||'')+':'+(e[2]||'')).sort().join(';');
+  const a=new Map();for(const r of A.rows)a.set(keyOf(r[0],r[1]),r);
+  const added=[],removed=[],changed=[];const seen=new Set();
+  for(const r of B.rows){const k=keyOf(r[0],r[1]);seen.add(k);const o=a.get(k);
+    if(!o)added.push([r[0],r[1]]);else{const s1=sig(A,o),s2=sig(B,r);if(s1!==s2)changed.push([r[0],r[1],s1.replace(/;/g,', ').replace(/:/g,' '),s2.replace(/;/g,', ').replace(/:/g,' ')])}}
+  for(const [k,r] of a)if(!seen.has(k))removed.push([r[0],r[1]]);
+  return {from:A.date,to:B.date,added:added.length,removed:removed.length,changed:changed.length,addedList:added.slice(0,300),removedList:removed.slice(0,300),changedList:changed.slice(0,300)};
+}
+
+/* device storage for the list (IndexedDB) */
+let idbP=null;
+function idb(){if(idbP)return idbP;idbP=new Promise((res)=>{try{const r=indexedDB.open('sponsorscope',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});return idbP}
+async function idbGet(k){const d=await idb();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+async function idbSet(k,v){const d=await idb();if(!d)return false;return new Promise(res=>{try{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}
+async function idbDel(k){const d=await idb();if(!d)return;return new Promise(res=>{try{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+async function getJSON(p){try{const r=await fetch(p,{cache:'no-store'});if(!r.ok)return null;const t=await r.text();if(!/^\s*[\[{]/.test(t))return null;return JSON.parse(t)}catch(e){return null}}
+function useList(L,ch){LIST=L;CHANGES=ch||null;indexList(L);listState='ready';lastRes=null}
+async function loadList(){
+  const saved=await idbGet('list');
+  const savedCh=await idbGet('changes');
+  if(saved&&saved.rows){useList(saved,savedCh);render()}
+  const meta=await getJSON('data/meta.json');
+  if(meta&&meta.date&&(!saved||meta.date>saved.date||(meta.date===saved.date&&saved.source==='sample'))){
+    listState=LIST?'ready':'downloading';if(!LIST)render();
+    const data=await getJSON('data/sponsors.json');
+    if(data&&data.rows&&data.rows.length){data.source='daily';data.date=data.date||meta.date;data.count=data.rows.length;
+      let ch=await getJSON('data/changes.json');
+      if((!ch||ch.to!==data.date)&&saved&&saved.rows&&saved.source!=='sample'&&saved.date<data.date){try{ch=computeChanges(saved,data)}catch(e){ch=null}}
+      useList(data,ch);await idbSet('list',data);await idbSet('changes',ch);render();
+      if(saved&&saved.source!=='sample')toast('Sponsor list updated to '+fmtDate(data.date));return}
+  }
+  if(!LIST){listState='none';render()}
+}
+let upNote='',upPct=0;
+async function uploadList(file){
+  const say=(m,p)=>{upNote=m;upPct=p??upPct;const bx=$('#upMsg'),br=$('#upBar');if(bx)bx.textContent=m;if(br&&p!=null)br.style.width=p+'%'};
+  if(!file)return;if(file.size>60*1024*1024){say('That file is too big to be the sponsor register.');return}
+  say('Reading the file…',15);
+  let text;try{text=await file.text()}catch(e){say('Couldn’t read that file. Try downloading it again.');return}
+  say('Sorting '+nf(Math.round(file.size/1024))+' KB of companies…',45);await new Promise(r=>setTimeout(r,30));
+  const dm=String(file.name||'').match(/(\d{4})-(\d{2})-(\d{2})/);const date=dm?`${dm[1]}-${dm[2]}-${dm[3]}`:todayISO();
+  let L;try{L=buildList(text,date,'upload')}catch(e){say(e.message,0);return}
+  say('Comparing with your last list…',80);await new Promise(r=>setTimeout(r,30));
+  const ch=(LIST&&LIST.source!=='sample')?computeChanges(LIST,L):null;
+  useList(L,ch);const ok=await idbSet('list',L);await idbSet('changes',ch);
+  say('Done. '+nf(L.count)+' companies loaded'+(ok?'.':' (this device couldn’t keep a copy, so you may need to upload again next time).'),100);
+  checkShortlist(true);render();toast('Sponsor list loaded: '+nf(L.count)+' companies');
+}
+const SAMPLE_CSV=`Organisation Name,Town/City,County,Type & Rating,Route
+Brightwave Analytics Ltd,Glasgow,Lanarkshire,Worker (A rating),Skilled Worker
+Brightwave Analytics Ltd,Glasgow,Lanarkshire,Worker (A rating),Global Business Mobility: Senior or Specialist Worker
+Thistle & Pine Care Services Limited,Paisley,Renfrewshire,Worker (A rating),Skilled Worker
+Northgate Ledger Solutions Ltd,Edinburgh,,Worker (A (Premium)),Skilled Worker
+Clydeside Bakery Co Ltd,Glasgow,,Worker (B rating),Skilled Worker
+Harbourlight Digital (UK) Ltd,Manchester,Greater Manchester,Worker (A rating),Skilled Worker
+Harbourlight Digital (UK) Ltd,Manchester,Greater Manchester,Temporary Worker (A rating),Creative Worker
+Meadowbrook Nursing Homes Ltd,Leeds,West Yorkshire,Worker (A rating),Skilled Worker
+Quayside Engineering Group PLC,Aberdeen,Aberdeenshire,Worker (A (SME+)),Skilled Worker
+Orchard Lane Pharmacy Limited,Birmingham,West Midlands,Worker (A rating),Skilled Worker
+Silverbirch Software Ltd,London,,Worker (A rating),Skilled Worker
+Silverbirch Software Ltd,London,,Worker (A rating),Scale-up
+Kelvin Street Dental Practice,Glasgow,Lanarkshire,Worker (A rating),Skilled Worker
+Lomond Hospitality Group Ltd,Stirling,,Worker (B rating),Skilled Worker
+Riverbend Logistics Limited,Bristol,,Worker (A rating),Skilled Worker
+St Mungo Community Health Trust,Glasgow,,Worker (A rating),Skilled Worker
+Pennant Farm Partners LLP,Hereford,Herefordshire,Temporary Worker (A rating),Seasonal Worker
+Ashgrove Data Consulting Ltd,Glasgow,,Worker (A rating),Skilled Worker
+Ashgrove Data Consultants Ltd,Dundee,,Worker (A rating),Skilled Worker
+Redwood Arts Collective CIC,Cardiff,,Temporary Worker (A rating),Creative Worker
+Bluebell Home Care Ltd,Glasgow,Lanarkshire,Worker (A rating),Skilled Worker
+Merchant City Accountants LLP,Glasgow,,Worker (A rating),Skilled Worker
+Granite City Robotics Ltd,Aberdeen,,Worker (A rating),Global Business Mobility: Graduate Trainee
+Westfield Mosque Trust,Bradford,West Yorkshire,Temporary Worker (A rating),Religious Worker
+Fenwick & Shaw Solicitors,Newcastle upon Tyne,Tyne and Wear,Worker (A rating),Skilled Worker`;
+async function loadSample(){const L=buildList(SAMPLE_CSV,todayISO(),'sample');useList(L,null);await idbSet('list',L);await idbSet('changes',null);render();toast('Sample list loaded: made-up companies for practice')}
+
+/* ---------- search ---------- */
+let SQ=lsGet('ss-sq',{name:'',town:'',route:'',rating:''}), lastRes=null, shown=50;
+function trigrams(s){const g=new Set();const p='  '+s+' ';for(let i=0;i<p.length-2;i++)g.add(p.slice(i,i+3));return g}
+function dice(a,b){if(!a.size||!b.size)return 0;let n=0;for(const x of a)if(b.has(x))n++;return 2*n/(a.size+b.size)}
+function passFilters(i,f){const r=LIST.rows[i];
+  if(f.town){const t=norm(f.town);if(!IDX.TW[i].includes(t))return false}
+  if(f.route&&!r[3].some(e=>LIST.routes[e[0]]===f.route))return false;
+  if(f.rating&&!r[3].some(e=>rLetter(e[2])===f.rating&&(!f.route||LIST.routes[e[0]]===f.route)))return false;
+  return true}
+function search(f,limit){
+  const qn=toks(f.name).join(' '),qt=qn?qn.split(' '):[];const exact=[],close=[];
+  const n=LIST.rows.length;
+  if(!qt.length){for(let i=0;i<n&&exact.length<(limit||5000);i++)if(passFilters(i,f))exact.push({i,s:1});return {exact,similar:[],total:exact.length,q:qn}}
+  for(let i=0;i<n;i++){const nk=IDX.NK[i];let s=0;
+    if(nk===qn)s=100;else if(nk.startsWith(qn+' ')||nk.startsWith(qn))s=80;
+    else{const tk=IDX.TK[i];let all=true;for(const q of qt){if(!tk.some(t=>t.startsWith(q))){all=false;break}}if(all)s=60-Math.min(20,tk.length-qt.length)}
+    if(s&&passFilters(i,f))exact.push({i,s})}
+  exact.sort((a,b)=>b.s-a.s||IDX.NK[a.i].length-IDX.NK[b.i].length);
+  let similar=[];
+  if(exact.length<5&&qn.length>=3){const g=trigrams(qn);const have=new Set(exact.map(x=>x.i));
+    for(let i=0;i<n;i++){if(have.has(i))continue;const nk=IDX.NK[i];if(Math.abs(nk.length-qn.length)>10||nk.charAt(0)!==qn.charAt(0)&&nk.charAt(1)!==qn.charAt(1))continue;const d=dice(g,trigrams(nk));if(d>=0.5&&passFilters(i,f))similar.push({i,s:d})}
+    similar.sort((a,b)=>b.s-a.s);similar=similar.slice(0,10)}
+  return {exact,similar,total:exact.length,q:qn};
+}
+function resRow(i){const r=LIST.rows[i];const saved=S.short.some(x=>x.key===keyOf(r[0],r[1]));
+  return `<div class="res"><div><div class="nm">${esc(r[0])}</div><div class="loc">${esc([r[1],r[2]].filter(Boolean).join(', ')||'Town not listed')}</div></div>
+  <div class="side">${stampOf(r)}<button class="btn sm ${saved?'':'pri'}" data-save="${i}" ${saved?'disabled':''}>${saved?'Saved ✓':'Save'}</button></div>
+  <div class="routes">${routesHTML(r)}</div></div>`}
+
+/* ---------- shortlist ---------- */
+function rowForItem(it){if(!IDX)return null;const i=IDX.KEY.get(it.key);return i==null?null:LIST.rows[i]}
+function itemState(it){if(!LIST||LIST.source==='sample'&&!it.sample)return {k:'unknown'};const r=rowForItem(it);if(!r)return {k:'gone'};const s=sigOf(r);if(it.sig&&s!==it.sig)return {k:'changed',now:ratingText(r)};return {k:'ok',r}}
+function checkShortlist(silent){if(!LIST)return 0;let n=0;for(const it of S.short){const st=itemState(it);if(st.k==='gone'||st.k==='changed')n++}return n}
+function saveFromRow(i){const r=LIST.rows[i];const key=keyOf(r[0],r[1]);if(S.short.some(x=>x.key===key))return toast('Already in your shortlist');
+  S.short.unshift({id:uid(),key,name:r[0],town:r[1],county:r[2],sig:sigOf(r),rating:ratingText(r),status:'Interested',notes:'',link:'',added:Date.now(),listDate:LIST.date,sample:LIST.source==='sample'||undefined});
+  touch();toast('Saved to My Shortlist')}
+function accept(id){const it=S.short.find(x=>x.id===id);const r=it&&rowForItem(it);if(!r)return;it.sig=sigOf(r);it.rating=ratingText(r);it.listDate=LIST.date;touch();render();toast('Noted. We’ll tell you if it changes again.')}
+function itemDialog(id){const it=S.short.find(x=>x.id===id);if(!it)return;
+  openModal(`<h2>${esc(it.name)}</h2><p class="muted small">${esc([it.town,it.county].filter(Boolean).join(', '))}</p><form id="itf">
+  <label class="f" for="ist">Status</label><select id="ist">${STATUSES.map(s=>`<option ${s===it.status?'selected':''}>${s}</option>`).join('')}</select>
+  <label class="f" for="ilk">Job advert link (optional)</label><input type="url" id="ilk" placeholder="https://" value="${esc(it.link)}">
+  <label class="f" for="int">Notes</label><textarea id="int" placeholder="e.g. Role: Business Analyst. Advert says sponsorship available. Closing date 12 Dec.">${esc(it.notes)}</textarea>
+  <p class="small" id="imsg" style="color:var(--bad)"></p>
+  <div class="acts"><button type="button" class="btn danger" data-rm>Remove</button><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>`,s=>{
+    s.querySelector('[data-x]').onclick=closeModal;
+    s.querySelector('[data-rm]').onclick=()=>{closeModal();askConfirm('Remove from shortlist?',`${it.name} and your notes will be removed.`,'Remove',()=>{S.short=S.short.filter(x=>x.id!==id);touch();render();toast('Removed')},true)};
+    s.querySelector('#itf').onsubmit=e=>{e.preventDefault();const lk=s.querySelector('#ilk').value.trim();if(lk&&!safeUrl(lk)){s.querySelector('#imsg').textContent='Links need to start with https://';return}
+      it.status=s.querySelector('#ist').value;it.link=lk;it.notes=s.querySelector('#int').value.trim();it.updated=Date.now();touch();closeModal();render();toast('Saved')}
+  })}
+
+/* ---------- bulk check ---------- */
+let BULK=null;
+function bulkCheck(text){
+  const lines=[...new Set(String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean))].slice(0,300);
+  BULK=lines.map(line=>{const r=search({name:line,town:'',route:'',rating:''});
+    const top=r.exact[0];
+    if(top&&top.s===100){const same=r.exact.filter(x=>x.s===100);return {q:line,st:'yes',i:top.i,more:same.length-1}}
+    if(top)return {q:line,st:'check',i:top.i};
+    if(r.similar[0])return {q:line,st:'check',i:r.similar[0].i};
+    return {q:line,st:'no'}});
+  lsSet('ss-bulkq',text);
+}
+
+/* ---------- Excel ---------- */
+async function saveFile(name,blob){
+  if(downloads){try{await downloads.save({filename:name,data:blob});toast('Saved');return}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable')return toast('This app can’t save files here. Open it in a browser or on a computer.');}}
+  if(!HAS_CLAUDE){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Downloaded');return}
+  toast('Download isn’t available here. Try on a computer.');
+}
+async function excel(name,aoa){
+  try{if(!window.XLSX){toast('Preparing your Excel file…');await loadScript(XLSX_URL)}}catch(e){return toast('Couldn’t prepare the Excel file. Check your internet and try again.')}
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=aoa[0].map((_,c)=>({wch:Math.min(60,Math.max(10,...aoa.slice(0,200).map(r=>String(r[c]??'').length)))}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'SponsorScope');
+  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  await saveFile(name,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+
+/* ---------- theme ---------- */
+const SKINS=[{id:'auto',name:'Auto',c:['#f5f4f6','#121012','#7a1f35']},{id:'light',name:'Light',c:['#ffffff','#7a1f35','#c39a2e']},{id:'dark',name:'Dark',c:['#121012','#e3889c','#e2c169']},{id:'ocean',name:'Ocean',c:['#eef4fb','#1d5fa8','#e07a3f']},{id:'forest',name:'Forest',c:['#f1f5ee','#2f6b2a','#b5651d']},{id:'sunset',name:'Sunset',c:['#fdf3ee','#b8432a','#7a3e9d']},{id:'lavender',name:'Lavender',c:['#f5f2fb','#5b44a6','#c2558a']}];
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applySkin(){const k=S.settings.skin||'auto';let r=k;
+  if(k==='auto'){const vt=document.documentElement.getAttribute('data-theme');r=vt==='dark'?'dark':vt==='light'?'light':(mq.matches?'dark':'light')}
+  if(r==='light')document.documentElement.removeAttribute('data-skin');else document.documentElement.setAttribute('data-skin',r)}
+applySkin();mq.addEventListener?.('change',applySkin);
+new MutationObserver(applySkin).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- modal ---------- */
+const modal=$('#modal'),sheet=$('#sheet');
+function openModal(html,mount){sheet.innerHTML=html;modal.classList.add('open');mount&&mount(sheet);const f=sheet.querySelector('input,select,textarea,button');f&&setTimeout(()=>f.focus(),40)}
+function closeModal(){modal.classList.remove('open');sheet.innerHTML=''}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+function askConfirm(title,msg,ok,fn,danger){openModal(`<h2>${esc(title)}</h2><p class="muted">${esc(msg)}</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn ${danger?'danger':'pri'}" data-ok>${esc(ok)}</button></div>`,s=>{s.querySelector('[data-x]').onclick=closeModal;s.querySelector('[data-ok]').onclick=()=>{closeModal();fn()}})}
+
+/* ---------- navigation ---------- */
+const IC=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON={home:IC('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),search:IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),bulk:IC('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'),short:IC('<path d="M6 3h12v18l-6-4-6 4z"/>'),update:IC('<path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/>'),ask:IC('<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>'),guide:IC('<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>'),prefs:IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
+const BACK_IC=IC('<path d="M15 18l-6-6 6-6"/>');
+const PAGES={home:'Home',search:'Search Sponsors',bulk:'Bulk Check',short:'My Shortlist',update:'Update the List',ask:'Ask',guide:'How to Guide',prefs:'Settings'};
+const ORDER=()=>['home','search','bulk','short','update'].concat(HAS_CLAUDE?['ask']:[]).concat(['guide']);
+$('#prefIc').innerHTML=ICON.prefs;
+$('#navLinks').innerHTML=ORDER().map((p,i)=>`<a href="#${p}" data-p="${p}"><span class="n">${ICON[p]}</span>${PAGES[p]}</a>`).join('');
+let page='home', authHash=/access_token=|error_description=/.test(location.hash)||/[?&]code=/.test(location.search);
+let HIST=[];
+function goBack(){const p=HIST.pop()||'home';go(p,true)}
+function go(p,isBack){if(!PAGES[p]||(p==='ask'&&!HAS_CLAUDE))p='home';if(!isBack&&p!==page){HIST.push(page);if(HIST.length>20)HIST.shift()}if(p==='home')HIST=[];page=p;lsSet('ss-page',p);if(!authHash){try{if(location.hash!=='#'+p)history.replaceState(null,'','#'+p)}catch(e){}}render();closeNav();window.scrollTo(0,0)}
+const navEl=$('#nav'),scrim=$('#scrim'),menuBtn=$('#menuBtn');
+function closeNav(){navEl.classList.remove('open');scrim.classList.remove('show');menuBtn.setAttribute('aria-expanded','false')}
+$('#backTop').innerHTML=BACK_IC+'Back';$('#backTop').onclick=goBack;
+menuBtn.onclick=()=>{const o=!navEl.classList.contains('open');navEl.classList.toggle('open',o);scrim.classList.toggle('show',o);menuBtn.setAttribute('aria-expanded',String(o))};
+scrim.onclick=closeNav;
+navEl.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a){e.preventDefault();go(a.dataset.p)}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PAGES[h]&&h!==page)go(h)});
+
+/* ---------- pages ---------- */
+const FOOT=`<p class="foot">Information only, not immigration advice. Always confirm on <a href="${GOVUK}" target="_blank" rel="noopener">gov.uk</a>.</p>`;
+const ph=(t,s)=>`<div class="ph"><h1>${esc(t)}</h1>${s?`<p>${s}</p>`:''}</div>`;
+function listLine(){if(!LIST)return listState==='none'?'No sponsor list loaded yet':'Loading the sponsor list…';
+  return (LIST.source==='sample'?'Sample list (made-up companies)':'Sponsor list dated '+fmtDate(LIST.date))+' · '+nf(LIST.count)+' companies'}
+function noList(){
+  if(listState==='loading'||listState==='downloading')return `<div class="card"><p class="muted" style="margin:0">Getting the latest sponsor list… This can take a few seconds the first time.</p></div>`;
+  return `<div class="card"><h2>Load the sponsor list first</h2><p class="muted">The app needs the official list of licensed sponsors. Automatic daily updates aren’t set up on this copy yet, so you can load it yourself in about a minute.</p><div class="row"><button class="btn pri" data-go="update">Upload the list</button><button class="btn" data-act="sample">Try sample data</button></div></div>`}
+const P={};
+P.home=()=>{const warn=checkShortlist(),saved=S.short.length;
+  return `<section class="hero"><div><h1>Can this employer sponsor your visa?</h1><p>Search the official UK register of licensed sponsors before you spend time on an application.</p>
+  <form id="heroForm" role="search"><input type="search" id="hq" placeholder="Company name, e.g. Brightwave Analytics" aria-label="Company name" value="${esc(SQ.name)}"><button class="btn pri">Check</button></form>
+  <div class="status">${esc(listLine())}</div></div>${STAMP_SVG}</section>
+  ${listState==='none'?noList():''}
+  ${LIST&&LIST.source==='sample'?`<div class="banner"><span class="small">You’re using a <b>sample list of made-up companies</b> for practice. Load the real list on Update the List.</span><button class="btn sm" data-go="update">Load real list</button></div>`:''}
+  ${warn?`<div class="banner bad"><span class="small"><b>${warn} saved compan${warn>1?'ies have':'y has'} changed</b> on the latest list. Check before you apply.</span><button class="btn sm" data-go="short">See shortlist</button></div>`:''}
+  <div class="card"><h2>What would you like to do?</h2><div class="quick">
+  <button data-go="search"><b>Search sponsors</b><span>Find a company and see its routes and rating</span></button>
+  <button data-go="bulk"><b>Bulk check</b><span>Paste a list of employers from job adverts</span></button>
+  <button data-go="short"><b>My shortlist</b><span>${saved?saved+' saved compan'+(saved>1?'ies':'y'):'Save companies and track your applications'}</span></button>
+  <button data-go="update"><b>Update the list</b><span>${esc(LIST&&LIST.source!=='sample'?'Dated '+fmtDate(LIST.date):'Load the official list')}</span></button>
+  ${HAS_CLAUDE?'<button data-go="ask"><b>Ask</b><span>Ask questions in plain English</span></button>':''}
+  <button data-go="guide"><b>How to guide</b><span>What ratings mean and how to use the app</span></button></div></div>
+  <div class="card"><h2>Good to know</h2><ul class="small" style="margin:0;padding-left:20px"><li>Being on the list means a company <b>can</b> sponsor. It doesn’t mean it’s hiring or will sponsor you.</li><li>Companies are listed under their <b>legal name</b>, which can differ from the name on the advert.</li><li>A company that loses its licence disappears from the list, so check again before you apply.</li></ul></div>`+FOOT};
+P.search=()=>{if(!LIST)return ph('Search Sponsors','Find a company on the official register.')+noList()+FOOT;
+  const routes=[...LIST.routes].filter(Boolean).sort();
+  let out=ph('Search Sponsors',esc(listLine()))+`<form class="card" id="sf" role="search"><div class="fgrid">
+  <div class="full"><label class="f" for="sn">Company name</label><input type="search" id="sn" value="${esc(SQ.name)}" placeholder="e.g. Brightwave Analytics" autocomplete="off"></div>
+  <div><label class="f" for="stw">Town or city</label><input type="text" id="stw" value="${esc(SQ.town)}" placeholder="e.g. Glasgow"></div>
+  <div><label class="f" for="srt">Rating</label><select id="srt"><option value="">Any rating</option><option value="A" ${SQ.rating==='A'?'selected':''}>A-rated</option><option value="B" ${SQ.rating==='B'?'selected':''}>B-rated</option></select></div>
+  <div class="full"><label class="f" for="srs">Route</label><select id="srs"><option value="">Any route</option>${routes.map(r=>`<option ${r===SQ.route?'selected':''}>${esc(r)}</option>`).join('')}</select></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri">Search</button><button type="button" class="btn" data-act="clearSearch">Clear</button></div></form>`;
+  if(!SQ.name&&!SQ.town&&!SQ.route&&!SQ.rating)return out+`<div class="empty">Type a company name, or choose a town, route or rating to browse.</div>`+FOOT;
+  if(!lastRes)lastRes=search(SQ);
+  const R=lastRes;
+  if(R.exact.length){out+=`<div class="card"><div class="row between"><h2 style="margin:0">${nf(R.total)} match${R.total===1?'':'es'}</h2>${R.total>1?`<button class="btn sm" data-act="exportSearch">Download to Excel</button>`:''}</div><div style="margin-top:6px">${R.exact.slice(0,shown).map(x=>resRow(x.i)).join('')}</div>${R.total>shown?`<div class="row" style="margin-top:10px"><button class="btn" data-act="more">Show more (${nf(R.total-shown)} left)</button></div>`:''}</div>`}
+  if(!R.exact.length)out+=`<div class="card"><div class="row" style="gap:14px;align-items:flex-start"><span class="stamp x">Not found</span><div style="flex:1 1 240px"><h2 style="margin:0 0 6px">No company matches “${esc(SQ.name||SQ.town)}”${SQ.route||SQ.rating?' with these filters':''}</h2><p class="small" style="margin:0">This could mean the company:</p><ul class="small" style="margin:6px 0 0;padding-left:20px"><li>isn’t licensed to sponsor workers,</li><li>holds its licence under a different <b>legal name</b> (check the advert’s small print or the company’s website footer), or</li><li>has had its licence suspended or removed, which takes it off the list.</li></ul><p class="small">Try a shorter name, remove the filters, or check on <a href="${GOVUK}" target="_blank" rel="noopener">gov.uk</a>.</p></div></div></div>`;
+  if(R.similar.length)out+=`<div class="card"><h2>Similar names</h2><p class="small muted" style="margin-top:-6px">Did you mean one of these? Check the name and town carefully.</p>${R.similar.map(x=>resRow(x.i)).join('')}</div>`;
+  out+=`<details class="card"><summary>What do the ratings mean?</summary>${RATING_HELP}</details>`;
+  return out+FOOT};
+const RATING_HELP=`<ul class="small" style="padding-left:20px"><li><b>A-rated</b>: the company meets its sponsor duties and can give out certificates of sponsorship (the document you need to apply for your visa).</li><li><b>B-rated</b>: the company has been downgraded and is following a Home Office action plan. It usually can’t give out new certificates until it’s back to A, so ask the employer before applying.</li><li><b>A (Premium)</b> or <b>A (SME+)</b>: an A-rated company that pays for extra Home Office support. For you, it works the same as A.</li><li><b>UK Expansion Worker: Provisional</b>: a business setting up in the UK for the first time. It can only sponsor a small number of senior staff to help set up, so it’s rarely relevant for ordinary job adverts.</li><li><b>Route</b>: the type of visa the company can sponsor, for example Skilled Worker.</li></ul>`;
+P.bulk=()=>{if(!LIST)return ph('Bulk Check','Check many employers at once.')+noList()+FOOT;
+  let out=ph('Bulk Check','Paste one company name per line, for example from job adverts you’ve saved. Up to 300 at a time.')+`<form class="card" id="bf"><label class="f" for="bt" style="margin-top:0">Company names</label><textarea id="bt" placeholder="Brightwave Analytics\nClydeside Bakery\nNova Fields Ltd">${esc(lsGet('ss-bulkq',''))}</textarea><div class="row" style="margin-top:12px"><button class="btn pri">Check them all</button><button type="button" class="btn" data-act="bulkClear">Clear</button></div></form>`;
+  if(BULK){const c={yes:0,check:0,no:0};BULK.forEach(b=>c[b.st]++);
+    out+=`<div class="stats"><div class="stat"><b style="color:var(--good)">${c.yes}</b><span>On the list</span></div><div class="stat"><b style="color:var(--warn)">${c.check}</b><span>Check the name</span></div><div class="stat"><b style="color:var(--bad)">${c.no}</b><span>Not found</span></div></div>
+    <div class="card"><div class="row between"><h2 style="margin:0">Results</h2><button class="btn sm" data-act="exportBulk">Download to Excel</button></div>
+    <table class="t stack" style="margin-top:10px"><thead><tr><th>You typed</th><th>Result</th><th>Best match on the list</th><th>Routes and rating</th><th></th></tr></thead><tbody>${BULK.map(b=>{const r=b.i!=null?LIST.rows[b.i]:null;const saved=r&&S.short.some(x=>x.key===keyOf(r[0],r[1]));
+      return `<tr><td data-l="You typed">${esc(b.q)}</td><td data-l="Result">${b.st==='yes'?'<span class="stamp">Sponsor</span>':b.st==='check'?'<span class="stamp b">Check name</span>':'<span class="stamp x">Not found</span>'}</td><td data-l="Best match">${r?esc(r[0])+'<br><span class="muted tiny">'+esc([r[1],r[2]].filter(Boolean).join(', '))+(b.more?' · '+b.more+' more with this name':'')+'</span>':''}</td><td class="tiny" data-l="Routes">${r?esc(ratingText(r)):''}</td><td data-l="">${r?`<button class="btn sm" data-save="${b.i}" ${saved?'disabled':''}>${saved?'Saved ✓':'Save'}</button>`:''}</td></tr>`}).join('')}</tbody></table>
+    <p class="note">“Check name” means a similar company is on the list. Make sure it’s the same employer before relying on it.</p></div>`}
+  return out+FOOT};
+let shortF='';
+P.short=()=>{const items=S.short.filter(x=>!shortF||x.status===shortF);
+  let out=ph('My Shortlist','Companies you’re interested in. We’ll warn you here if one drops off the list or its rating changes.');
+  if(LIST&&LIST.source==='sample'&&S.short.some(x=>!x.sample))out+=`<div class="banner"><span class="small">You’re on the sample list, so checks for your real saved companies are paused.</span></div>`;
+  if(!S.short.length)return out+`<div class="empty">Nothing saved yet. Search for a company and tap <b>Save</b>.<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-go="search">Search sponsors</button></div></div>`+FOOT;
+  out+=`<div class="card"><div class="row between"><div class="chips"><button class="fchip ${!shortF?'on':''}" data-sf="">All (${S.short.length})</button>${STATUSES.map(s=>{const n=S.short.filter(x=>x.status===s).length;return n?`<button class="fchip ${shortF===s?'on':''}" data-sf="${s}">${s} (${n})</button>`:''}).join('')}</div><button class="btn sm" data-act="exportShort">Download to Excel</button></div>
+  <div style="margin-top:8px">${items.map(it=>{const st=itemState(it);const lk=safeUrl(it.link);
+    return `<div class="si"><div class="row between" style="align-items:flex-start"><div style="flex:1 1 220px"><div class="nm">${esc(it.name)}</div><div class="muted small">${esc([it.town,it.county].filter(Boolean).join(', '))}</div><div class="tiny muted" style="margin-top:4px">${esc(it.rating)}</div></div>
+    <div class="row"><span class="chip">${esc(it.status)}</span><button class="btn sm" data-edit="${esc(it.id)}">Edit</button></div></div>
+    ${st.k==='gone'?`<div class="warnline"><b>No longer on the list</b> dated ${esc(fmtDate(LIST.date))}. The licence may have been suspended or removed, or the name changed. Check with the employer before applying.</div>`:''}
+    ${st.k==='changed'?`<div class="warnline c"><b>Rating or routes changed.</b> Now: ${esc(st.now)}. <button class="btn sm" data-ok="${esc(it.id)}" style="margin-left:6px">OK, got it</button></div>`:''}
+    ${it.notes?`<div class="noteline">${esc(it.notes)}</div>`:''}${lk?`<div class="small" style="margin-top:6px"><a href="${esc(lk)}" target="_blank" rel="noopener">Open job advert</a></div>`:''}</div>`}).join('')||'<div class="empty">No companies with this status.</div>'}</div></div>`;
+  return out+FOOT};
+P.update=()=>{const auto=HAS_CLAUDE?'A daily task in your Claude account checks gov.uk every working day and loads the new list into this app.':'A free GitHub robot downloads the new list from gov.uk every working morning and puts it into this app.';
+  let out=ph('Update the List','Where the sponsor list comes from and what changed.');
+  out+=`<div class="card"><h2>Current list</h2>${LIST?`<div class="stats"><div class="stat"><b>${esc(LIST.source==='sample'?'Sample':fmtDate(LIST.date))}</b><span>${LIST.source==='sample'?'Made-up companies':'List date'}</span></div><div class="stat"><b>${nf(LIST.count)}</b><span>Companies</span></div><div class="stat"><b>${LIST.source==='daily'?'Daily update':LIST.source==='upload'?'Uploaded':'Sample'}</b><span>How it got here</span></div></div>${LIST.source==='upload'?'<p class="note">You uploaded this list, so it’s saved on this device only. Upload it on your other devices too, or turn on daily updates.</p>':''}`:`<p class="muted" style="margin:0">${esc(listLine())}</p>`}</div>`;
+  if(CHANGES&&CHANGES.to===(LIST&&LIST.date)){const C=CHANGES;const lst=(a,f)=>a&&a.length?`<ul class="small" style="padding-left:20px;max-height:240px;overflow:auto">${a.map(f).join('')}</ul>`:'<p class="small muted">None.</p>';
+    out+=`<div class="card"><h2>What changed since ${esc(fmtDate(C.from))}</h2><div class="stats"><div class="stat"><b style="color:var(--good)">${nf(C.added)}</b><span>Added</span></div><div class="stat"><b style="color:var(--bad)">${nf(C.removed)}</b><span>Removed</span></div><div class="stat"><b style="color:var(--warn)">${nf(C.changed)}</b><span>Rating or route changed</span></div></div>
+    <details><summary>Added companies</summary>${lst(C.addedList,x=>`<li>${esc(x[0])} <span class="muted">${esc(x[1])}</span></li>`)}</details>
+    <details><summary>Removed companies</summary>${lst(C.removedList,x=>`<li>${esc(x[0])} <span class="muted">${esc(x[1])}</span></li>`)}</details>
+    <details><summary>Changed companies</summary>${lst(C.changedList,x=>`<li>${esc(x[0])} <span class="muted">${esc(x[1])}</span><br><span class="tiny muted">Was: ${esc(x[2])}<br>Now: ${esc(x[3])}</span></li>`)}</details>${(C.added>300||C.removed>300||C.changed>300)?'<p class="note">Long lists show the first 300.</p>':''}</div>`}
+  out+=`<div class="card"><h2>Automatic daily updates</h2><p class="small">${auto} If an update ever fails, the app keeps the last good list, so it never goes blank.</p></div>
+  <div class="card"><h2>Upload the list yourself</h2><p class="small muted" style="margin-top:-4px">Use this if the automatic update hasn’t run, or you want the very latest list now.</p>
+  <ol class="steps small"><li>Open the <a href="${GOVUK}" target="_blank" rel="noopener">register of licensed sponsors on gov.uk</a>.</li><li>Tap <b>Register of Worker and Temporary Worker licensed sponsors</b> (a CSV file, about 10 MB) to download it.</li><li>Come back here, tap <b>Choose file</b> and pick the file you downloaded.</li></ol>
+  <label class="btn pri" for="upf" style="margin-top:6px">Choose file</label><input type="file" id="upf" accept=".csv,text/csv" style="position:absolute;opacity:0;width:1px;height:1px">
+  <p class="small" id="upMsg" role="status" style="margin-bottom:0">${esc(upNote)}</p><div class="prog"><i id="upBar" style="width:${upPct}%"></i></div></div>
+  <div class="card"><h2>Practice</h2><p class="small">Load a small sample list of made-up companies to try the app out, or show someone how it works.</p><div class="row"><button class="btn" data-act="sample">Load sample list</button>${LIST?'<button class="btn danger" data-act="dropList">Remove the list from this device</button>':''}</div></div>`;
+  return out+FOOT};
+const QS=['Which Skilled Worker sponsors are in Glasgow?','Is everything on my shortlist still on the list?','Is Brightwave Analytics A-rated?','How many B-rated sponsors are there?'];
+P.ask=()=>{if(!HAS_CLAUDE)return P.home();
+  return ph('Ask','Ask about the sponsor list or your shortlist in plain English.')+`<div class="card">
+  ${!LIST?'<div class="banner"><span class="small">Load the sponsor list first so the answers have something to check.</span><button class="btn sm" data-go="update">Update the List</button></div>':''}
+  <div class="chat" id="chat">${S.chat.length?S.chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join(''):`<div class="muted small">Try one of these:</div><div class="chips">${QS.map(q=>`<button class="fchip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}</div>
+  <form class="ask" id="askForm"><textarea id="askBox" placeholder="Type your question" aria-label="Your question"></textarea><button class="btn pri">Ask</button></form>
+  <div class="row between"><p class="note">Answers come from the list dated ${esc(LIST?fmtDate(LIST.date):'—')}. Information only, not immigration or legal advice.</p>${S.chat.length?'<button class="btn sm" data-act="clearChat">Clear chat</button>':''}</div></div>`+FOOT};
+P.guide=()=>ph('How to Guide','Everything you need to use SponsorScope UK.')+`<div class="guide">
+<div class="card"><h2>What the app is for</h2><p>Many UK jobs need the employer to hold a <b>sponsor licence</b> before they can hire someone on a work visa. The Home Office publishes the list of licensed employers on gov.uk. SponsorScope UK makes that list easy to search on your phone, so you can check an employer <b>before</b> you spend time applying.</p><p><b>Who it’s for:</b> job seekers who need visa sponsorship, and anyone helping them (friends, mentors, careers advisers).</p></div>
+<div class="card"><h2>Getting around</h2><p>Use the side menu. On a phone, tap <b>Menu</b> at the top to open it. The app remembers the last page you were on.</p><ol>
+<li><b>Home</b>: a quick search box, the list date and shortcuts.</li>
+<li><b>Search Sponsors</b>: search by name, then filter by town, route or rating. Tap <b>Save</b> to keep a company.</li>
+<li><b>Bulk Check</b>: paste many company names at once and get a result for each. Download the results to Excel.</li>
+<li><b>My Shortlist</b>: your saved companies, with a status (Interested, Applied, Interview, Offer, Rejected), notes and the job link. Warnings appear here if a company leaves the list or its rating changes.</li>
+<li><b>Update the List</b>: the list date, what changed since the last list, and a button to upload the list yourself.</li>
+${HAS_CLAUDE?'<li><b>Ask</b>: type a question, like “Which Skilled Worker sponsors are in Glasgow?”. The answer is worked out from the list and your shortlist.</li>':''}
+<li><b>Settings</b>: themes, the PIN lock and your data.</li></ol></div>
+<div class="card"><h2>How to check an employer</h2><ol><li>Type the company name and tap <b>Check</b> or <b>Search</b>.</li><li>Look at the <b>stamp</b>: A-rated or B-rated.</li><li>Look at the <b>routes</b> under the name. For most jobs you want <b>Skilled Worker</b>.</li><li>Check the <b>town</b> matches the employer you mean. Some companies have similar names.</li><li>Tap <b>Save</b> to add it to My Shortlist.</li></ol></div>
+<div class="card"><h2>What the ratings mean</h2>${RATING_HELP}</div>
+<div class="card"><h2>Why can’t I find a company?</h2><p>Companies are listed under their <b>legal name</b>. An advert might say “Brightwave” while the licence is held by “Brightwave Analytics Ltd”. Try a shorter name, look in the advert’s small print, or check the footer of the company’s website. If it’s still not there, the company may not be licensed, or its licence may have been suspended or removed.</p></div>
+<div class="card"><h2>Where the list comes from</h2><p>Only from the official <a href="${GOVUK}" target="_blank" rel="noopener">gov.uk register</a>, which the Home Office updates every working day. ${HAS_CLAUDE?'A daily task in Claude':'A free GitHub robot'} loads the new list automatically. You can also upload it yourself on <b>Update the List</b>. The date of the list you’re using is always shown.</p></div>
+<div class="card"><h2>The PIN lock</h2><p>In Settings you can set a 4 to 8 digit PIN. The app then asks for it when you open it, and locks itself after the time you choose. You can lock it straight away, change the PIN, or turn it off. After 5 wrong tries you’ll need to wait a little.</p><p><b>Forgot your PIN?</b> ${HAS_CLAUDE?'Ask Claude in your No Code App project to clear it.':'Clear the lock in your Supabase table (see the setup guide), or ask Claude to help.'} Your data stays safe. The lock hides the app but doesn’t scramble it, so don’t keep passwords or ID details in your notes.</p></div>
+<div class="card"><h2>Your data</h2><p>Your shortlist and settings are saved to ${HAS_CLAUDE?'your own Claude account':'your own account in the app'}, so you can start on your phone and carry on on your laptop. Nobody else who uses the app can see them. Everyone sees the same sponsor list.</p></div>
+<div class="card"><h2>Questions</h2>
+<details><summary>Does being on the list mean they’ll sponsor me?</summary><p>No. It means they <b>can</b>. Many licensed companies aren’t hiring, or only sponsor certain roles. Always check the job advert or ask the employer.</p></details>
+<details><summary>How up to date is it?</summary><p>As up to date as the date shown at the top of each page. gov.uk updates the list on working days.</p></details>
+<details><summary>Is this official?</summary><p>No. SponsorScope UK is an independent helper that reads the official list. It isn’t immigration advice. Always confirm on gov.uk.</p></details>
+<details><summary>What is the sample list?</summary><p>A short list of made-up companies for practice. It isn’t real. Load the real list on Update the List.</p></details></div></div>`+FOOT;
+P.prefs=()=>{const al=S.settings.autolock??5;
+  return ph('Settings','Themes, lock and your data.')+`<div class="card"><h2>Theme</h2><div class="swatches">${SKINS.map(k=>`<button class="sw ${S.settings.skin===k.id?'on':''}" data-pick="${k.id}"><div class="pv">${k.c.map(c=>`<i style="background:${c};border:1px solid var(--line)"></i>`).join('')}</div><b>${k.name}</b></button>`).join('')}</div><p class="note">Auto follows your phone or computer’s light or dark setting.</p></div>
+  <div class="card"><h2>PIN lock</h2>${LOCK&&LOCK.hash?`<p class="small">The PIN lock is <b>on</b>.</p><div class="row"><button class="btn pri" data-act="lockNow">Lock now</button><button class="btn" data-act="changePin">Change PIN</button><button class="btn danger" data-act="offPin">Turn off PIN</button></div>
+  <label class="f" for="al">Lock automatically after I’ve been away for</label><select id="al" style="max-width:260px">${[[0,'Straight away'],[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']].map(([v,t])=>`<option value="${v}" ${al===v?'selected':''}>${t}</option>`).join('')}</select>`:`<p class="small">Add a 4 to 8 digit PIN so only you can open the app.</p><button class="btn pri" data-act="setPin">Set a PIN</button>`}
+  <p class="note">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p></div>
+  ${CFG.supabaseUrl&&!HAS_CLAUDE?`<div class="card"><h2>Your account</h2>${supaUser?`<p class="small">Signed in as <b>${esc(supaUser.email||'')}</b>. Your shortlist syncs across your devices.</p><button class="btn" data-act="signOut">Sign out</button>`:`<p class="small">Sign in with your email to save your shortlist and carry on on another device. We’ll email you a sign-in link, so there’s no password to remember.</p><form id="sinF" class="row"><input type="email" id="sinE" placeholder="you@example.com" style="flex:1 1 220px" required><button class="btn pri">Email me a link</button></form><p class="small" id="sinM"></p>`}</div>`:''}
+  <div class="card"><h2>Your data</h2><p class="small">${esc($('#syncNote').textContent)}</p><div class="row"><button class="btn" data-act="exportShort">Download shortlist to Excel</button><button class="btn danger" data-act="reset">Reset my data</button></div></div>
+  <div class="card"><h2>About</h2><p class="small" style="margin:0">SponsorScope UK, version ${VERSION}. ${esc(listLine())}. <a href="#guide" data-go="guide">Open the How to Guide</a>.</p><p class="note">Information only, not immigration advice. Not connected to the Home Office.</p></div>`};
+
+function render(){
+  for(const a of document.querySelectorAll('.nav a[data-p]'))a.classList.toggle('on',a.dataset.p===page);
+  $('#topTitle').textContent=PAGES[page];document.title=(page==='home'?'':PAGES[page]+' · ')+'SponsorScope UK';
+  const bl=HIST.length?PAGES[HIST[HIST.length-1]]:'Home';$('#backTop').hidden=page==='home';
+  $('#main').innerHTML=(page==='home'?'':`<button class="back" data-act="back">${BACK_IC}Back to ${esc(bl)}</button>`)+(P[page]||P.home)();
+  if(page==='ask'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
+}
+
+/* ---------- actions ---------- */
+function runSearch(){SQ={name:($('#sn')||{}).value?.trim()??SQ.name,town:($('#stw')||{}).value?.trim()??'',route:($('#srs')||{}).value??'',rating:($('#srt')||{}).value??''};lsSet('ss-sq',SQ);lastRes=null;shown=50;render()}
+document.addEventListener('submit',e=>{const id=e.target.id;
+  if(id==='heroForm'){e.preventDefault();SQ={name:$('#hq').value.trim(),town:'',route:'',rating:''};lsSet('ss-sq',SQ);lastRes=null;shown=50;go('search')}
+  if(id==='sf'){e.preventDefault();runSearch()}
+  if(id==='bf'){e.preventDefault();const t=$('#bt').value;if(!t.trim())return toast('Paste at least one company name');bulkCheck(t);render()}
+  if(id==='askForm'){e.preventDefault();const q=$('#askBox').value.trim();if(q){$('#askBox').value='';askAI(q)}}
+  if(id==='sinF'){e.preventDefault();signIn($('#sinE').value.trim())}
+});
+document.addEventListener('keydown',e=>{if(e.target.id==='askBox'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#askForm').requestSubmit()}});
+document.addEventListener('change',e=>{
+  if(e.target.id==='al'){S.settings.autolock=+e.target.value;touch();toast('Saved')}
+  if(e.target.id==='upf'){uploadList(e.target.files[0])}
+  if(['srt','srs'].includes(e.target.id)&&page==='search')runSearch();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#modal'))return;
+  const t=e.target.closest('[data-go],[data-act],[data-save],[data-edit],[data-ok],[data-pick],[data-q],[data-sf]');if(!t)return;const d=t.dataset;
+  if(d.go){e.preventDefault();return go(d.go)}
+  if(d.save!=null){saveFromRow(+d.save);t.textContent='Saved ✓';t.disabled=true;t.classList.remove('pri');return}
+  if(d.edit)return itemDialog(d.edit);
+  if(d.ok)return accept(d.ok);
+  if(d.pick){S.settings.skin=d.pick;applySkin();touch();return render()}
+  if(d.q)return askAI(d.q);
+  if(d.sf!=null){shortF=d.sf;return render()}
+  const a=d.act;
+  if(a==='back')return goBack();
+  if(a==='sample')return loadSample();
+  if(a==='clearSearch'){SQ={name:'',town:'',route:'',rating:''};lsSet('ss-sq',SQ);lastRes=null;return render()}
+  if(a==='more'){shown+=50;return render()}
+  if(a==='bulkClear'){BULK=null;lsSet('ss-bulkq','');return render()}
+  if(a==='exportSearch'&&lastRes){const rows=lastRes.exact.slice(0,5000).map(x=>{const r=LIST.rows[x.i];return [r[0],r[1],r[2],ratingText(r)]});return excel('sponsorscope-search-'+todayISO()+'.xlsx',[['Company','Town/City','County','Routes and rating'],...rows,[],['List date: '+LIST.date+'. Information only, not immigration advice.']])}
+  if(a==='exportBulk'&&BULK){return excel('sponsorscope-bulk-check-'+todayISO()+'.xlsx',[['You typed','Result','Best match on the list','Town/City','Routes and rating'],...BULK.map(b=>{const r=b.i!=null?LIST.rows[b.i]:null;return [b.q,b.st==='yes'?'Sponsor':b.st==='check'?'Check name':'Not found',r?r[0]:'',r?r[1]:'',r?ratingText(r):'']}),[],['List date: '+(LIST&&LIST.date)+'. Information only, not immigration advice.']])}
+  if(a==='exportShort'){if(!S.short.length)return toast('Your shortlist is empty');return excel('sponsorscope-shortlist-'+todayISO()+'.xlsx',[['Company','Town/City','County','Routes and rating (when saved)','Status','Notes','Job link','Check on current list'],...S.short.map(it=>{const st=itemState(it);return [it.name,it.town,it.county,it.rating,it.status,it.notes,it.link,st.k==='gone'?'No longer on the list':st.k==='changed'?'Changed: '+st.now:st.k==='ok'?'Still on the list':'Not checked']})])}
+  if(a==='dropList')return askConfirm('Remove the list from this device?','Your shortlist stays. The app will load the daily list again if it’s set up, or you can upload it.','Remove',async()=>{await idbDel('list');await idbDel('changes');LIST=null;IDX=null;CHANGES=null;listState='none';render();loadList()},true);
+  if(a==='reset')return askConfirm('Reset my data?','This deletes your shortlist, notes and Ask chat on every device. Your PIN and the sponsor list stay. Download your shortlist first if you want a copy. This can’t be undone.','Yes, delete my data',()=>{const sk=S.settings;S=blank();S.settings=sk;touch();render();toast('Your data was reset')},true);
+  if(a==='clearChat'){S.chat=[];touch();return render()}
+  if(a==='setPin')return pinDialog('set');
+  if(a==='changePin')return pinDialog('change');
+  if(a==='offPin')return pinDialog('off');
+  if(a==='lockNow')return lockApp();
+  if(a==='signOut'&&supa){supa.auth.signOut().then(()=>{supaUser=null;store=null;setSync('Signed out · saving on this device only');render()})}
+});
+
+/* ---------- Ask (Claude version only) ---------- */
+let asking=false;
+function toolResults(arr){return arr.map(x=>{const r=LIST.rows[x.i];return {company:r[0],town:r[1],county:r[2],routes:ratingText(r)}})}
+async function askAI(q){
+  if(asking)return;if(!sample){go('ask');return toast('Ask isn’t available in this view. Open the app inside Claude.')}
+  if(page!=='ask')go('ask');
+  asking=true;S.chat.push({r:'u',t:q});const ans={r:'a',t:'Thinking…'};S.chat.push(ans);render();
+  const paint=()=>{const c=$('#chat');if(!c)return;const last=c.lastElementChild;if(last&&last.classList.contains('a'))last.textContent=ans.t;c.scrollTop=c.scrollHeight};
+  const hist=S.chat.slice(-9,-2).map(m=>(m.r==='u'?'User: ':'Helper: ')+m.t).join('\n');
+  const info=LIST?`The sponsor list loaded is ${LIST.source==='sample'?'a SAMPLE list of made-up companies':'the official gov.uk Register of Worker and Temporary Worker licensed sponsors'}, dated ${LIST.date}, with ${LIST.count} companies. Routes on the list: ${LIST.routes.join('; ')}.`:'No sponsor list is loaded yet, so you cannot check companies. Tell the user to load it on the Update the List page.';
+  const prompt=`You are the helper inside SponsorScope UK, an app that checks whether UK employers are licensed visa sponsors. ${info}
+Rules: use the tools to look things up; never guess or invent company names, ratings or numbers. Answer in short, plain British English for someone with no technical background. If a company isn't found, say it may hold its licence under a different legal name, or may not be licensed, and suggest checking on gov.uk. Being on the list means a company can sponsor, not that it is hiring. A-rated = meets sponsor duties; B-rated = downgraded, on an action plan, usually can't assign new certificates. End every answer with: "Information only, not immigration advice."
+${hist?'Conversation so far:\n'+hist+'\n':''}
+Question: ${q}`;
+  const tools=LIST?[
+    {name:'search_sponsors',description:'Search the sponsor list by company name, optionally filtered by town, route and rating. Returns up to `limit` matches (default 15) and the total count. Use an empty name to list companies in a town or route.',inputSchema:{type:'object',properties:{name:{type:'string'},town:{type:'string'},route:{type:'string',description:'Exact route name from the list, e.g. Skilled Worker'},rating:{type:'string',enum:['','A','B']},limit:{type:'number'}}},execute:i=>{const R=search({name:i.name||'',town:i.town||'',route:i.route||'',rating:i.rating||''});const lim=Math.min(40,i.limit||15);return {total:R.total,matches:toolResults(R.exact.slice(0,lim)),similar_names:toolResults(R.similar.slice(0,5))}}},
+    {name:'get_shortlist',description:'The user’s saved companies with status, notes and whether each is still on the current list.',inputSchema:{type:'object',properties:{}},execute:()=>S.short.map(it=>{const st=itemState(it);return {company:it.name,town:it.town,status:it.status,notes:it.notes,saved_rating:it.rating,check:st.k==='gone'?'no longer on the list':st.k==='changed'?'changed, now '+st.now:st.k==='ok'?'still on the list':'not checked'}})},
+    {name:'list_changes',description:'Counts and examples of companies added, removed and changed in the latest list update.',inputSchema:{type:'object',properties:{}},execute:()=>CHANGES?{from:CHANGES.from,to:CHANGES.to,added:CHANGES.added,removed:CHANGES.removed,changed:CHANGES.changed,added_examples:CHANGES.addedList.slice(0,20),removed_examples:CHANGES.removedList.slice(0,20)}:{note:'No change information for this list.'}}
+  ]:[];
+  try{const r=await sample(prompt,{tools,cache:false,onText:({text})=>{ans.t=text||'Thinking…';paint()}});ans.t=(r&&r.text)||ans.t}
+  catch(e){ans.t=e&&e.code==='not_granted'?'Ask needs your permission to use Claude. Tap Ask again and allow it.':e&&e.code==='rate_limited'?'Too many questions just now. Please wait a minute and try again.':'Sorry, I couldn’t answer that just now. Please try again.';}
+  if(S.chat.length>30)S.chat=S.chat.slice(-30);asking=false;touch();if(page==='ask')render();
+}
+
+/* ---------- lock ---------- */
+async function hashPin(pin,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin+':sponsorscope'));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=2166136261;for(const ch of salt+pin){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)}}
+async function saveLock(v){LOCK=v;lsSet('ss-lock',v);if(store){try{await store.saveLock(v)}catch(e){toast('Couldn’t save the PIN to your account. Try again.')}}}
+let entry='',locked=false;
+const lockEl=$('#lock'),pdots=$('#pdots'),lmsg=$('#lockMsg');
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}" aria-label="${n}">${n}</button>`).join('')+'<button class="t" data-k="del" aria-label="Delete">Delete</button><button data-k="0" aria-label="0">0</button><button class="t" data-k="ok" aria-label="Unlock">Unlock</button>';
+function paintDots(){const n=Math.max(4,entry.length);pdots.innerHTML=[...Array(Math.min(8,n))].map((_,i)=>`<i class="${i<entry.length?'f':''}"></i>`).join('')}
+function lockApp(){if(!(LOCK&&LOCK.hash))return;locked=true;entry='';paintDots();lmsg.textContent='';lockEl.classList.add('show');closeModal();$('#main').setAttribute('aria-hidden','true')}
+function unlock(){locked=false;lockEl.classList.remove('show');$('#main').removeAttribute('aria-hidden');lsSet('ss-active',Date.now())}
+async function tryPin(){const tr=lsGet('ss-tries',{n:0,until:0});
+  if(Date.now()<tr.until){lmsg.textContent=`Too many tries. Wait ${Math.ceil((tr.until-Date.now())/1000)} seconds.`;entry='';paintDots();return}
+  if(entry.length<4){lmsg.textContent='PINs are 4 to 8 digits';return}
+  const h=await hashPin(entry,LOCK.salt);if(h===LOCK.hash){lsSet('ss-tries',{n:0,until:0});unlock();return}
+  tr.n++;if(tr.n>=5){tr.until=Date.now()+30000*Math.pow(2,Math.min(4,tr.n-5));lmsg.textContent=`Wrong PIN. Please wait ${Math.round((tr.until-Date.now())/1000)} seconds.`}else lmsg.textContent=`Wrong PIN. ${5-tr.n} tr${5-tr.n===1?'y':'ies'} left before a wait.`;
+  lsSet('ss-tries',tr);entry='';paintDots()}
+$('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='del')entry=entry.slice(0,-1);else if(k==='ok')return tryPin();else if(entry.length<8)entry+=k;lmsg.textContent='';paintDots();if(LOCK&&LOCK.len&&entry.length===LOCK.len)tryPin()};
+document.addEventListener('keydown',e=>{if(!locked)return;if(/^[0-9]$/.test(e.key)&&entry.length<8){entry+=e.key;paintDots();if(LOCK.len&&entry.length===LOCK.len)tryPin()}else if(e.key==='Backspace'){entry=entry.slice(0,-1);paintDots()}else if(e.key==='Enter')tryPin()});
+function pinDialog(kind){const needOld=kind!=='set',needNew=kind!=='off';
+  openModal(`<h2>${kind==='set'?'Set a PIN':kind==='change'?'Change PIN':'Turn off PIN'}</h2><form id="pf">
+  ${needOld?'<label class="f" for="p0">Current PIN</label><input type="password" id="p0" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">':''}
+  ${needNew?'<label class="f" for="p1">New PIN (4 to 8 digits)</label><input type="password" id="p1" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label class="f" for="p2">Type it again</label><input type="password" id="p2" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">':''}
+  <p class="small" id="pmsg" style="color:var(--bad)" role="alert"></p><p class="note">Forgot your PIN? Ask Claude in your No Code App project to clear it. Your data stays safe.</p>
+  <div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn ${kind==='off'?'danger':'pri'}">${kind==='off'?'Turn off':'Save PIN'}</button></div></form>`,s=>{
+    s.querySelector('[data-x]').onclick=closeModal;const msg=s.querySelector('#pmsg');
+    s.querySelector('#pf').onsubmit=async e=>{e.preventDefault();
+      if(needOld){const tr=lsGet('ss-tries',{n:0,until:0});if(Date.now()<tr.until){msg.textContent='Too many wrong tries. Please wait a little.';return}
+        const h=await hashPin(s.querySelector('#p0').value,LOCK.salt);if(h!==LOCK.hash){tr.n++;if(tr.n>=5)tr.until=Date.now()+30000;lsSet('ss-tries',tr);msg.textContent='That isn’t your current PIN.';return}lsSet('ss-tries',{n:0,until:0})}
+      if(needNew){const a=s.querySelector('#p1').value,b=s.querySelector('#p2').value;if(!/^[0-9]{4,8}$/.test(a)){msg.textContent='Use 4 to 8 digits, numbers only.';return}if(a!==b){msg.textContent='The two PINs don’t match.';return}
+        const salt=uid()+uid();await saveLock({hash:await hashPin(a,salt),salt,len:a.length,set:Date.now()});lsSet('ss-active',Date.now());closeModal();render();toast('PIN saved. The app will ask for it next time.')}
+      else{await saveLock(null);closeModal();render();toast('PIN turned off')}}})}
+function awayCheck(){if(!(LOCK&&LOCK.hash)||locked)return;const last=lsGet('ss-active',0),mins=S.settings.autolock??5;if(!last||Date.now()-last>=mins*60000)lockApp()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lsSet('ss-active',Date.now());if((S.settings.autolock??5)===0)lockApp()}else{awayCheck();if(store&&store.pull)store.pull()}});
+let actT=0;['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!locked&&Date.now()-actT>15000){actT=Date.now();lsSet('ss-active',actT)}},{passive:true}));
+setInterval(()=>{if(!document.hidden&&!locked&&LOCK&&LOCK.hash){const last=lsGet('ss-active',0),mins=S.settings.autolock??5;if(mins>0&&last&&Date.now()-last>=mins*60000)lockApp()}},20000);
+
+/* ---------- saving: Claude account ---------- */
+function takeRemote(data){if((data.updated||0)>(S.updated||0)){S=Object.assign(blank(),clone(data));S.settings=Object.assign({skin:'auto',autolock:5},S.settings);applySkin();lsSet('ss-data',S);if(!modal.classList.contains('open')&&!asking)render()}}
+async function bootClaude(cl){
+  const timer=setTimeout(()=>{if(!store)setSync('Can’t reach your saved data yet. Using this device for now.')},10000);
+  try{
+    cl.use('sample').then(x=>{sample=x;if(!x){}}).catch(()=>{});
+    cl.use('downloads').then(x=>{downloads=x}).catch(()=>{});
+    const [d,u]=await Promise.all([cl.use('db'),cl.use('user')]);
+    if(!d||!u){clearTimeout(timer);setSync('Saving on this device only');return}
+    const id=await u.id();if(!id){clearTimeout(timer);setSync('Sign in to Claude to save across devices');return}
+    const mainRef=d.doc(`data/users/${id}/main`),lockRef=d.doc(`data/users/${id}/lock`);
+    let first=true;
+    mainRef.onSnapshot(snap=>{
+      if(snap.metadata.hasPendingWrites)return;
+      if(first&&!snap.metadata.fromCache){first=false;clearTimeout(timer);
+        store={label:'Saved to your Claude account · syncs across devices',saveMain:o=>mainRef.set(o),saveLock:v=>v?lockRef.set(v):lockRef.delete()};setSync(store.label);
+        if(!snap.exists&&(S.short.length||S.updated)){pending=true;flush()}else if(pending)flush()}
+      if(snap.exists)takeRemote(snap.data());
+    },()=>{clearTimeout(timer);setSync('Saving on this device only (couldn’t reach your account)')});
+    lockRef.onSnapshot(snap=>{if(snap.metadata.hasPendingWrites)return;
+      if(snap.exists){LOCK=clone(snap.data());lsSet('ss-lock',LOCK)}
+      else if(!snap.metadata.fromCache){const had=LOCK&&LOCK.hash;LOCK=null;lsSet('ss-lock',null);if(locked)unlock();if(had&&page==='prefs')render()}},()=>{});
+  }catch(e){clearTimeout(timer);setSync('Saving on this device only')}
+}
+
+/* ---------- saving: Supabase (GitHub version) ---------- */
+const TABLE='sponsorscope';
+async function bootSupa(){
+  try{await loadScript(SUPA_URL);supa=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey)}catch(e){setSync('Couldn’t reach the sign-in service. Saving on this device only.');return}
+  supa.auth.onAuthStateChange((ev,session)=>{if(session&&session.user&&(!supaUser||supaUser.id!==session.user.id)){supaUser=session.user;connectSupa()}});
+  const {data}=await supa.auth.getSession();
+  if(authHash){authHash=false;try{history.replaceState(null,'',location.pathname+'#'+page)}catch(e){}}
+  if(data&&data.session){supaUser=data.session.user;connectSupa()}else{setSync('Saving on this device only · sign in from Settings to sync');if(page==='prefs')render()}
+}
+async function connectSupa(){
+  const uidv=supaUser.id;
+  const pull=async()=>{const {data,error}=await supa.from(TABLE).select('main,lock').eq('user_id',uidv).maybeSingle();if(error)throw error;
+    if(data){if(data.main)takeRemote(data.main);if(data.lock&&data.lock.hash){LOCK=data.lock;lsSet('ss-lock',LOCK)}else if(data.lock===null&&LOCK){const had=LOCK;LOCK=null;lsSet('ss-lock',null);if(locked)unlock();if(had&&page==='prefs')render()}}
+    return data};
+  store={label:'Saved to your account · syncs across devices',
+    saveMain:async o=>{const {error}=await supa.from(TABLE).upsert({user_id:uidv,main:o,updated_at:new Date().toISOString()});if(error)throw error},
+    saveLock:async v=>{const {error}=await supa.from(TABLE).upsert({user_id:uidv,lock:v,updated_at:new Date().toISOString()});if(error)throw error},
+    pull:()=>pull().catch(()=>{})};
+  try{const row=await pull();setSync(store.label);if(!row||!row.main||(S.updated||0)>((row.main||{}).updated||0)){pending=true;flush()}if(LOCK&&LOCK.hash&&!(row&&row.lock))store.saveLock(LOCK).catch(()=>{});render()}
+  catch(e){setSync('Couldn’t reach your account. Saving on this device for now.')}
+}
+async function signIn(email){const m=$('#sinM');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Please enter a valid email address.';return}
+  m.textContent='Sending…';const {error}=await supa.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  m.textContent=error?'Couldn’t send the link: '+error.message:'Check your email and tap the link. It opens the app signed in.'}
+
+/* ---------- start ---------- */
+{const h=authHash?'':location.hash.slice(1);page=PAGES[h]?h:lsGet('ss-page','home');if(!PAGES[page]||(page==='ask'&&!HAS_CLAUDE))page='home'}
+render();
+if(LOCK&&LOCK.hash)awayCheck();
+if(HAS_CLAUDE)bootClaude(window.claude);
+else if(CFG.supabaseUrl&&CFG.supabaseAnonKey)bootSupa();
+else setSync('Saving on this device only');
+loadList();
+}
+</script>
+</body>
+</html>
